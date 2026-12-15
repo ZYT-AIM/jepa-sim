@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1725">
+  <meta name="description" content="JEPA-SIM predicts visual features directly for render-free closed-loop driving simulation, keeping the downstream driving model frozen.">
+  <meta property="og:title" content="JEPA-SIM — Render-Free Closed-Loop Driving Simulation">
+  <meta property="og:description" content="Predict features. Execute actions. Close the loop. Explore the method and interactive research results.">
+  <meta property="og:type" content="website">
+  <title>JEPA-SIM — Render-Free Closed-Loop Driving Simulation</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="evidence.css">
+  <script defer src="data.js"></script>
+  <script defer src="app.js"></script>
+  <script defer src="evidence.js"></script>
+  <script defer src="simulation.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <a class="brand" href="#top" aria-label="JEPA-SIM home">
+    <svg viewBox="0 0 36 36" aria-hidden="true"><path d="M5 27V9h8v18m10 0V9h8v18M13 18h10"/></svg>
+    <span>JEPA-SIM</span>
+  </a>
+  <nav class="desktop-nav" aria-label="Main navigation">
+    <a href="#overview">Overview</a><a href="#method">Method</a><a href="#demo">Simulation</a><a href="#results">Results</a>
+  </nav>
+  <div class="header-actions"><a class="button small primary" href="../README.md" target="_blank" rel="noopener">Project guide</a>
+    <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span></button>
+  </div>
+  <nav id="mobile-menu" class="mobile-menu" aria-label="Mobile navigation" hidden>
+    <a href="#overview">Overview</a><a href="#method">Method</a><a href="#demo">Simulation</a><a href="#results">Results</a><a href="#resources">Resources</a>
+  </nav>
+</header>
+<main id="main">
+<section id="top" class="hero" aria-labelledby="hero-title">
+  <canvas id="scene" class="hero-photo" aria-hidden="true"></canvas>
+  <div class="hero-shade"></div>
+  <div class="hero-content shell">
+    <p class="eyebrow light">Introducing JEPA-SIM</p>
+    <h1 id="hero-title">Driving simulation.<br>In feature space.</h1>
+    <p class="hero-subtitle">Render-free closed-loop driving simulation.</p>
+    <p class="hero-description">Predict the observations a frozen driving model acts on. Close the loop with executed motion and scene layout, without repeated RGB rendering or image encoding.</p>
+    <div class="hero-buttons"><a class="button primary" href="../README.md" target="_blank" rel="noopener">Explore the code</a><a class="button white" href="#demo"><span class="play-icon" aria-hidden="true"></span>Explore the simulation</a></div>
+  </div>
+  <div class="hero-process paused" data-stage="observe" aria-label="Illustration of the observation prediction action loop">
+    <div class="process-heading"><span>Inside the simulation loop</span><span>Process illustration</span></div>
+    <div class="process-steps" role="group" aria-label="View a simulation stage"><button type="button" class="active" aria-pressed="true">Initialize</button><button type="button" aria-pressed="false">Predict</button><button type="button" aria-pressed="false">Execute</button></div>
+    <div class="process-body"><div class="process-symbol" aria-hidden="true"><svg class="process-glyph camera-glyph" viewBox="0 0 60 44"><rect x="4" y="9" width="52" height="31" rx="5"/><path d="M17 9l4-6h18l4 6"/><circle cx="30" cy="24" r="9"/></svg><div class="latent-grid"></div><svg class="process-glyph execute-glyph" viewBox="0 0 60 44"><path d="M16 41V26c0-14 27-4 27-18V3"/><path d="M36 10l7-7 7 7"/><circle cx="16" cy="37" r="4"/></svg></div><div><strong id="process-title">Initialize from real images</strong><p id="process-description">Real features warm up the history.</p></div></div>
+    <div class="process-progress"><span id="process-progress"></span></div>
+  </div>
+  <div class="hero-bottom shell"><button id="hero-playback">Play illustration</button></div>
+</section>
+<nav class="section-nav" aria-label="Explore the research">
+  <div class="shell section-nav-inner"><span>Explore the research</span><a href="#overview">Overview</a><a href="#method">Architecture</a><a href="#demo">Closed loop</a><a href="#results">Results</a><a href="#resources">Resources</a></div>
+</nav>
+<section id="overview" class="section shell">
+  <p class="eyebrow">The paper at a glance</p>
+  <div class="evidence-strip" aria-label="Key findings from paper Tables 1, 2 and 5">
+    <a href="#planning-results" data-benchmark="nuscenes"><span class="stat-context">nuScenes · UniAD</span><strong>10×</strong><span>faster observation generation</span><small>28 vs. 280 ms/step · SplatAD<br>Lower Plan ADE at every reported offset</small></a>
+    <a href="#planning-results" data-benchmark="openscene"><span class="stat-context">OpenScene · Latent TransFuser</span><strong>≈18×</strong><span>faster observation generation</span><small>14 vs. 248 ms/step · OmniRe<br>0.293 vs. 0.614 m Plan ADE at 0.5 s</small></a>
+    <a href="#ablations"><span class="stat-context">nuScenes · Rollout training</span><strong>14.3%</strong><span>lower Plan ADE at 4 s versus teacher forcing alone</span></a>
+  </div>
+  <p class="evidence-footnote">Tables 1, 2 and 5. Timings include observation generation and image encoding; downstream planning and control are excluded.</p>
+  <div class="intro-grid"><div><p class="eyebrow">Three contributions</p><h2>Simulate what<br>the policy sees.</h2></div>
+    <div class="intro-copy"><p>Driving models act on visual features. JEPA-SIM learns to predict those features from history, executed ego motion, and scene layout—removing repeated RGB rendering and image encoding from the simulation loop.</p><p class="muted">Real-image features from the same frozen encoder provide the training targets. Downstream perception and planning stay frozen.</p><a class="text-link" href="#method">See how it works</a></div>
+  </div>
+  <div class="principles">
+    <article><span class="principle-icon" aria-hidden="true"><svg viewBox="0 0 32 32"><rect x="3" y="3" width="10" height="10"/><rect x="19" y="3" width="10" height="10"/><rect x="3" y="19" width="10" height="10"/><rect x="19" y="19" width="10" height="10"/></svg></span><h3>Preserve the driving model</h3><p>Predict camera features before fusion on UniAD. Native fusion, temporal memory, perception and planning remain in the loop.</p></article>
+    <article><span class="principle-icon" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M8 29V17a8 8 0 0 1 8-8h8M16 29V17h8M24 3v12"/></svg></span><h3>Make observations action-dependent</h3><p>Executed ego motion and projected agent/map layouts specify the next viewpoint. Predictions drive the policy and become future context.</p></article>
+    <article><span class="principle-icon" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M26 12a11 11 0 0 0-20 0m0 8a11 11 0 0 0 20 0M26 5v7h-7M6 27v-7h7"/></svg></span><h3>Train for repeated prediction</h3><p>Learn from predicted histories with real-image targets. On nuScenes, rollout training lowers 4 s Plan ADE by 14.3% versus TF-only training.</p><a class="text-link" href="#ablations">See the ablation →</a></article>
+  </div>
+</section>
+<section id="method" class="section architecture-section">
+  <div class="shell">
+    <div class="section-heading centered"><p class="eyebrow">Model architecture</p><h2>Prediction becomes perception.</h2><p>One learned observation model. A frozen driving policy.<br class="desktop-break"> An action-conditioned loop between them.</p></div>
+    <figure class="architecture-figure"><button class="figure-button" data-image="../docs/assets/method-figure2.png" data-caption="JEPA-SIM architecture: feature history and motion/layout conditioning feed the predictor; the frozen policy plans and executes the next action." aria-label="Enlarge the JEPA-SIM architecture diagram"><img src="../docs/assets/method-figure2.png" alt="JEPA-SIM closed-loop architecture, camera-space layout projection, and predictor training with a shared frozen image encoder" width="2063" height="771" loading="lazy"><span class="enlarge-hint">View full diagram</span></button></figure>
+    <div class="method-notes"><div><h3>Geometry gives context.</h3><p>Projected agents and map elements align scene structure with each camera’s feature grid.</p></div><div><h3>History makes it recurrent.</h3><p>After real observations initialize the loop, predicted features feed both the frozen policy and the next prediction. Rollout training mirrors this recurrence.</p></div></div><p class="interface-note"><strong>Two public interfaces.</strong> UniAD: pre-fusion camera features with rollout fine-tuning. OpenScene: final fused BEV, using a teacher-forced checkpoint autoregressively. Each predictor is trained for its frozen host.</p>
+    <div class="feature-evidence">
+      <div class="feature-evidence-heading"><div><p class="eyebrow">Why feature fidelity matters</p><h3>Similar pixels.<br>Different policy inputs.</h3></div><p>In the paper’s night-time example, rendering loses a passing vehicle. Frozen UniAD detects it from JEPA-SIM features. The shared error scale makes the difference visible.</p></div>
+      <figure class="paper-figure"><button class="figure-button" data-image="assets/feature-evidence.png" data-title="Visual feature fidelity" data-caption="Paper Figure 6. At a 1.5 s observation offset, P4 errors use fixed training-channel standardization and a shared color scale. Lighter means lower error." aria-label="Enlarge the feature fidelity comparison"><img src="assets/feature-evidence.png" width="1765" height="1056" loading="lazy" alt="Paper Figure 6: real and rendered views alongside SplatAD and JEPA-SIM P4 feature errors. Similar daytime RGB hides feature differences; a night-time car omitted by SplatAD is detected from JEPA-SIM features."><span class="enlarge-hint">Inspect the shared error scale ↗</span></button><figcaption>Figure 6 · 1.5 s observation offset. <strong>Lighter = lower standardized P4 error.</strong> Quantitative feature fidelity: Table 4.</figcaption></figure>
+    </div>
+  </div>
+</section>
+<section id="demo" class="section demo-section">
+  <div class="shell">
+    <div class="demo-intro"><div><p class="eyebrow light">Interactive illustration · synthetic scenes</p><h2>One motion.<br><span>Two views.</span></h2></div>
+    <p>Follow the same six seconds from the front camera and above. Change the steering or speed to see how ego motion changes the next layout. All paths are generated locally with simple kinematics. No recorded drives or model predictions are used.</p></div>
+    <div class="lab">
+      <div id="cases" role="group" aria-label="Choose scene"></div>
+      <div class="views"><figure><figcaption>Camera projection</figcaption><canvas id="front" width="900" height="540"></canvas></figure>
+      <figure><figcaption>Bird’s-eye view · projected path in blue</figcaption><canvas width="900" height="540" id="bev"></canvas></figure></div>
+      <div class="controls"><button id="play">Play</button><input id="time" type="range" min="0" max="6" step=".01" value="0" aria-label="Time in seconds"><output id="clock">0.0 / 6 s</output><button id="repeat" aria-pressed="true">Repeat</button></div>
+      <div class="controls"><label>Speed <output id="km"></output><input id="speed" type="range" min="4" max="16" value="10"></label><label>Steering bias<input id="steer" type="range" min="-10" max="10" value="0"></label><button id="reset">Reset</button></div>
+    </div>
+  </div>
+</section>
+<section id="results" class="section shell">
+  <div class="results-heading"><div><p class="eyebrow">Evaluation</p><h2>Closer plans.<br>Less observation overhead.</h2></div><div><p>Measure whether simulated observations lead the same frozen driving model to produce plans consistent with its real-image reference.</p><a class="text-link" href="../README.md" target="_blank" rel="noopener">Evaluation guide</a></div></div>
+  <div class="benchmark" id="planning-results">
+    <div class="benchmark-controls"><label>Benchmark<select id="benchmark-select" aria-label="Benchmark"><option value="nuscenes">nuScenes / UniAD</option><option value="openscene">OpenScene / Latent TransFuser</option></select></label><label>Observation offset<select id="offset" aria-label="Observation offset"></select></label></div>
+    <div class="benchmark-header"><div><h3 id="benchmark-title">Planning consistency on nuScenes</h3><p id="benchmark-subtitle"></p></div><span class="text-link" id="benchmark-source">Paper Table 1</span></div>
+    <p id="benchmark-takeaway" class="benchmark-takeaway" aria-live="polite"></p>
+    <div class="results-grid"><div class="chart-panel"><div class="chart-title">Planning error × observation cost <span>Lower and left is better</span></div><div id="efficiency-chart"></div><p class="chart-note" id="efficiency-note"></p></div>
+      <div class="table-panel"><table id="planning-table"><caption class="sr-only">Planning consistency and observation latency</caption><thead><tr><th scope="col">Observation</th><th scope="col">ADE <span>m ↓</span></th><th scope="col">FDE <span>m ↓</span></th><th scope="col">Latency <span>ms/step ↓</span></th></tr></thead><tbody id="result-rows"></tbody></table></div></div>
+    <div class="benchmark-note"><p id="benchmark-protocol"></p><p><strong>Timing.</strong> Rendering or feature prediction plus image encoding; planning and control excluded. A dash means not reported. Points with missing timing or accuracy are omitted from the plot, but retained in the table.</p></div>
+  </div>
+  <div id="ablations" class="ablation-section">
+    <div class="feature-evidence-heading"><div><p class="eyebrow">What makes it work · Table 5</p><h3>Keep fusion. Train for rollout.</h3></div><p>Predicting camera features retains UniAD’s native fusion and memory. Training on generated histories reduces error accumulation beyond the first step.</p></div>
+    <div class="ablation-grid"><figure><h4>Where to predict</h4><div id="interface-chart"></div><figcaption>At 4 s: <strong>78.0% lower ADE</strong> than direct post-fusion BEV prediction (2.059 → 0.454 m).</figcaption></figure><figure><h4>How to train</h4><div id="training-chart"></div><figcaption>At 4 s: <strong>14.3% lower ADE</strong> than TF-only training (0.530 → 0.454 m). The first-step errors are similar.</figcaption></figure></div>
+    <p class="evidence-footnote">Both plots start at zero; their vertical ranges differ to show the effect of each ablation.</p>
+    <details class="source-values"><summary>Inspect the ablation values and protocol</summary><p>Plan ADE in meters, lower is better. nuScenes / frozen UniAD; observation offset is distinct from the planning horizon. Each ablation changes the indicated component.</p><div class="table-panel"><table><caption>Table 5 · Plan ADE (m)</caption><thead><tr><th scope="col">Configuration</th><th scope="col">0.5 s</th><th scope="col">1.5 s</th><th scope="col">2.5 s</th><th scope="col">4.0 s</th></tr></thead><tbody><tr><th scope="row">Direct BEV prediction</th><td>0.459</td><td>1.038</td><td>1.491</td><td>2.059</td></tr><tr><th scope="row">TF-only training</th><td>0.164</td><td>0.287</td><td>0.397</td><td>0.530</td></tr><tr class="ours"><th scope="row">Full (rollout)</th><td>0.165</td><td>0.279</td><td>0.362</td><td>0.454</td></tr></tbody></table></div></details>
+  </div>
+  <div class="scope-note"><h3>The takeaway</h3><div><p><strong>A frozen driving model can be simulated through its observation features:</strong> JEPA-SIM improves planning agreement with less observation overhead.</p></div></div>
+</section>
+<section id="resources" class="section resources-section">
+  <div class="shell"><div class="section-heading"><p class="eyebrow">Resources</p><h2>Explore JEPA-SIM.</h2><p>Render-Free Closed-Loop Driving Simulation</p></div>
+    <div class="resource-grid"><a class="resource" href="../README.md"><span class="resource-kind">Research</span><h3>JEPA-SIM</h3><p>Method, results, evaluation protocols and citation.</p><span class="resource-action">Explore the code ↗</span></a><a class="resource" href="../docs/README_REPRODUCTION.md"><span class="resource-kind">Reproduction</span><h3>Run the checks</h3><p>CPU tests and benchmark setup for UniAD and Latent TransFuser.</p><span class="resource-action">Open the guide ↗</span></a><a class="resource" href="../models/README.md"><span class="resource-kind">Models · v1.0.0</span><h3>Pretrained predictors</h3><p>Fetch the two predictors and matching normalization statistics.</p><span class="resource-action">Get the weights ↗</span></a></div>
+  </div>
+</section>
+</main>
+<footer class="shell site-footer"><a class="brand footer-brand" href="#top">JEPA-SIM</a><p>Render-Free Closed-Loop Driving Simulation</p><a href="#top">Back to top</a></footer>
+<dialog id="figure-dialog" aria-label="Expanded paper figure"><div class="dialog-header"><span>Model architecture</span><button id="close-figure" aria-label="Close expanded diagram">Close <span aria-hidden="true">×</span></button></div><img id="expanded-figure" alt=""><p id="figure-caption"></p><a class="text-link" id="figure-original" href="../docs/assets/method-figure2.png" target="_blank" rel="noopener">Open full-resolution figure ↗</a></dialog>
+</body>
+</html>

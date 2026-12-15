@@ -1,0 +1,22 @@
+{
+  "models": {
+    "uniad": {
+      "teacher_sha256": "4dcdc34c09f964e377f608dbb764f003844a9ccc62b4a0469f94375302ed76d0",
+      "state_dict_sha256": "2108a66db1e0d70cb908e0a4c407a7d0f761a36df8c96ced97f716f7f9ecc7e6",
+      "filename": "uniad.pt",
+      "sha256": "0bd4d29970d49e21f96783fb526d346a2c6e7bb7c4eb5d62cb331e102638dca1",
+      "normalization": {
+        "filename": "level_stats_1x_hf.pt",
+        "sha256": "df49b89a1e7d9d4b96604899836353c15c2e2cff33520c8b336f9aa8192e7bfb"
+      },
+      "parameters": 35938784
+    },
+    "navsim": {
+      "teacher_sha256": "d08e97ba6beb937412697d619171553041622859e026a06935a2e0e118e6309d",
+      "state_dict_sha256": "84320a768bae843a3709341804fb14f7ab0028dcd9bdd76c82bde9b8f31e8fd6",
+      "filename": "navsim.pt",
+      "sha256": "e66d8a4256d5a61e176bd9c93743864b3fa5d2467c2364d9045d5364ca68d866",
+      "parameters": 19426560
+    }
+  }
+}
