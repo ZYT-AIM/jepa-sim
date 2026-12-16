@@ -32,10 +32,15 @@ def test_private_network(octets):
     assert 'private_ip' in issues('.'.join(map(str, octets)))
 
 
+def test_project_page_host():
+    assert not list(issues('https://zyt-aim.github.io/jepa-sim/'))
+    assert 'unapproved_host' in issues('https' + '://other.github.io/jepa-sim/')
+
+
 def test_history_keeps_deleted_files(tmp_path):
     def git(*args):
         subprocess.run(['git', '-c', 'user.name=Fixture', '-c',
-                        'user.email=noreply@' + 'users.noreply.github.com',
+                        'user.email=123+Fixture@' + 'users.noreply.github.com',
                         '-c', 'commit.gpgsign=false', *args], cwd=tmp_path, check=True)
     git('init', '-q')
     (tmp_path/'README.md').write_text('Example')
@@ -46,6 +51,7 @@ def test_history_keeps_deleted_files(tmp_path):
     git('commit', '-qm', 'Remove sample')
     report = inspect(tmp_path)
     assert report['commits'] == 2
+    assert not any(item['check'] == 'email' for item in report['findings'])
     assert any(item['path'] == 'sample.zip' for item in report['findings'])
 
 

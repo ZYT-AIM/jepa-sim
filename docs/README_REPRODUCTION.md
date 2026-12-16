@@ -25,6 +25,13 @@ Use the separate Linux environments described in the [UniAD guide](../uniad/READ
 
 ## Source audit
 
+Use a clean, single-branch clone of `main` for the source audit. The audit scans every local ref, including remote-tracking branches. The separate `gh-pages` branch contains the project site's videos and replay data.
+
+```bash
+git clone --single-branch --branch main https://github.com/ZYT-AIM/jepa-sim.git
+cd jepa-sim
+```
+
 Run `python -B tools/check_release.py` in a clean checkout. Use `--root` for an exported directory, `--report` for a JSON inventory outside that directory and repeated `--release-title` options for proposed titles. The audit checks paths, source text, Python syntax and, when available, local Git history. It rejects unlisted files, archives, model weights, symbolic links and unreviewed media. Each approved README image must match both its path and SHA-256 digest in `REVIEWED_IMAGES`. Review the visible content and metadata before changing any digest. Review dependencies, data rights and licensing separately.
 
 ## Full benchmark checks

@@ -26,7 +26,7 @@ REVIEWED_IMAGES = {
     'website/assets/feature-evidence.png': 'aac04ca3f30eba7cb597a9a7bc07b754a3a46c32d33a5223bba7876129b7c37e',
 }
 HOSTS = {'arxiv.org', 'huggingface.co', 'mmcv.readthedocs.io', 'pytorch.org',
-         'www.apache.org', 'www.nuscenes.org', 'github.com'}
+         'www.apache.org', 'www.nuscenes.org', 'github.com', 'zyt-aim.github.io'}
 RULES = {
     'private_ip': r'(?<![\d.])(?:(?:10|127|0)\.\d{1,3}|192\.168|172\.(?:1[6-9]|2\d|3[01])|169\.254)\.\d{1,3}\.\d{1,3}(?![\d.])',
     'private_host': r'[\w-]+(?:intra|\.i[n]ternal|\.intra|\.corp|\.local|\.lan)(?:\.com)?\b|git@[\w.-]+:',
@@ -187,7 +187,8 @@ def inspect(root, titles=(), terms=(), baseline=None):
             info = git('show', '-s', '--format=%an%n%ae%n%cn%n%ce%n%B', revision).decode()
             fields = info.split('\n', 4)
             for i in (1, 3):
-                if fields[i] == 'noreply@' + 'users.noreply.github.com':
+                # GitHub masks author addresses with an account ID and username.
+                if re.fullmatch(r'(?:noreply|[0-9]+\+[A-Za-z0-9-]+)@users\.noreply\.github\.com', fields[i]):
                     fields[i] = ''
             scan(revision, '\n'.join(fields))
             for record in git('ls-tree', '-rz', revision).split(b'\0'):

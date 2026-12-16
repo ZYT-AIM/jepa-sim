@@ -1,12 +1,7 @@
 # JEPA-SIM
 
-<a href="#abstract" title="Paper abstract"><img src="docs/assets/badges/paper.png" alt="Paper (PDF)" width="105" height="24"></a>
-<a href="website/index.html" title="Project page (open locally)"><img src="docs/assets/badges/project-page.png" alt="Project Page (Web)" width="148" height="24"></a>
-<a href="docs/README_REPRODUCTION.md" title="Supplementary reproduction guide"><img src="docs/assets/badges/supplement.png" alt="Supplement (PDF)" width="141" height="24"></a>
-<a href="website/index.html#demo" title="Interactive synthetic scenes"><img src="docs/assets/badges/demo.png" alt="Synthetic demo" width="165" height="24"></a>
+<a href="https://zyt-aim.github.io/jepa-sim/" title="Visit the JEPA-SIM project page"><img src="docs/assets/badges/project-page.png" alt="Project page" width="148" height="24"></a>
 <a href="#citation" title="BibTeX citation"><img src="docs/assets/badges/cite.png" alt="Cite (BibTeX)" width="112" height="24"></a>
-
-*The badges link to local documentation and examples. This source release excludes [pretrained weights](#pretrained-models), paper PDFs and recordings.*
 
 > **[JEPA-SIM: Render-Free Closed-Loop Driving Simulation](#abstract)**<br>
 > Linqi Yang · Shengyi Chen · Mantang Guo · Xiaozhi Chen
@@ -14,7 +9,7 @@
 **Can a driving simulator skip rendering camera images?** JEPA-SIM predicts the visual features
 a frozen driving model needs to plan its next move.
 
-[Project page](website/index.html) · [Reproduction guide](docs/README_REPRODUCTION.md) · [UniAD](uniad/README.md) · [NAVSIM](navsim/README.md)
+[Project page](https://zyt-aim.github.io/jepa-sim/) · [Driving replays](https://zyt-aim.github.io/jepa-sim/#demo) · [Reproduction guide](docs/README_REPRODUCTION.md) · [UniAD](uniad/README.md) · [NAVSIM](navsim/README.md)
 
 [Method](#method) · [Results](#results) · [Getting started](#getting-started) · [Models](#pretrained-models) · [Inference](#inference) · [Training](#training) · [Evaluation](#evaluation) · [Citation](#citation)
 
@@ -148,7 +143,9 @@ The paper’s training recipes use eight GPUs with one clip per GPU.
 
 ### Installation
 
-Clone the repository and run the examples from its root in Bash. Open `website/index.html` locally in a browser with the repository folders intact. The six interactive scenes are synthetic illustrations. The benchmark charts report manuscript values. Use separate Linux environments for the two integrations.
+Clone the repository and run the examples from its root in Bash. Use separate Linux environments for the two integrations.
+
+The [project page](https://zyt-aim.github.io/jepa-sim/) shows recorded driving replays and benchmark results. For an offline demonstration with six synthetic scenes, open `website/index.html` locally with the repository folders intact. The source on `main` excludes recorded videos and [pretrained weights](#pretrained-models).
 Follow the installation and data preparation links above before running any GPU commands.
 Keep the environment variables from the corresponding guide set in your shell.
 
