@@ -4,10 +4,9 @@
 <a href="website/index.html" title="Project page (open locally)"><img src="docs/assets/badges/project-page.png" alt="Project Page (Web)" width="148" height="24"></a>
 <a href="docs/README_REPRODUCTION.md" title="Supplementary reproduction guide"><img src="docs/assets/badges/supplement.png" alt="Supplement (PDF)" width="141" height="24"></a>
 <a href="website/index.html#demo" title="Interactive synthetic scenes"><img src="docs/assets/badges/demo.png" alt="Synthetic demo" width="165" height="24"></a>
-<a href="#pretrained-models" title="Model instructions"><img src="docs/assets/badges/models.png" alt="Models v1.0.0" width="123" height="24"></a>
 <a href="#citation" title="BibTeX citation"><img src="docs/assets/badges/cite.png" alt="Cite (BibTeX)" width="112" height="24"></a>
 
-*The badges link to local documentation and examples. The [model bundle](models/README.md#pretrained-predictors) is distributed separately. Paper PDFs and recordings are excluded.*
+*The badges link to local documentation and examples. This source release excludes [pretrained weights](#pretrained-models), paper PDFs and recordings.*
 
 > **[JEPA-SIM: Render-Free Closed-Loop Driving Simulation](#abstract)**<br>
 > Linqi Yang · Shengyi Chen · Mantang Guo · Xiaozhi Chen
@@ -155,9 +154,9 @@ Keep the environment variables from the corresponding guide set in your shell.
 
 ### Pretrained models
 
-[Install the two pretrained predictors](models/README.md#pretrained-predictors) from the separate
-`codex/models-v1.0.0` branch or [train a predictor](#training). The paths below are training outputs.
-For pretrained inference, follow the [evaluation setup](models/README.md#evaluate-without-retraining).
+This repository does not include pretrained JEPA-SIM weights. [Train a predictor](#training)
+to produce the checkpoints listed below. If you already have the v1.0.0 bundle,
+follow the [installation and evaluation guide](models/README.md#pretrained-predictors).
 Obtain datasets and frozen host weights from the providers in the integration guides.
 See [checkpoint handling](models/README.md) for normalization and validation requirements.
 

@@ -2,15 +2,17 @@
 
 ## Pretrained predictors
 
-The separate `codex/models-v1.0.0` branch stores one Git LFS bundle (206 MB). From the main
-source checkout, use Bash with Git LFS and the [CPU test environment](../docs/README_REPRODUCTION.md).
-Keep the source checkout on `main`. Choose unused sibling directories for both commands.
+This repository contains no pretrained weights. To create your own checkpoints,
+follow the [training instructions](#training-your-own-predictors).
+
+If you already have the v1.0.0 bundle, set `BUNDLE` to its local path and choose a new
+output directory. Run these commands from the repository root in the
+[CPU test environment](../docs/README_REPRODUCTION.md).
 
 ```bash
-git clone --single-branch --branch codex/models-v1.0.0 "$(git remote get-url origin)" ../jepasim-bundle
-git -C ../jepasim-bundle lfs pull
+export BUNDLE="/path/to/jepasim-models-v1.0.0.zip"
 export WEIGHTS="$PWD/../jepasim-weights"
-python -B tools/install_models.py ../jepasim-bundle/jepasim-models-v1.0.0.zip "$WEIGHTS"
+python -B tools/install_models.py "$BUNDLE" "$WEIGHTS"
 ```
 
 The installer checks the pinned ZIP digest before extraction. It verifies the [manifest](manifest.json),
