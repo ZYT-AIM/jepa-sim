@@ -43,7 +43,10 @@
     <h1 id="hero-title">Driving simulation.<br>In feature space.</h1>
     <p class="hero-subtitle">Render-free closed-loop driving simulation.</p>
     <p class="hero-description">Predict the observations a frozen driving model acts on. Close the loop with executed motion and scene layout, without repeated RGB rendering or image encoding.</p>
-    <div class="hero-buttons"><a class="button primary" href="../README.md" target="_blank" rel="noopener">Explore the code</a><a class="button white" href="#demo"><span class="play-icon" aria-hidden="true"></span>Explore the simulation</a></div>
+    <div class="hero-buttons">
+      <a class="button primary" href="https://arxiv.org/abs/2612.27831" target="_blank" rel="noopener">Paper on arXiv ↗</a>
+      <a class="button white" href="#demo"><span class="play-icon" aria-hidden="true"></span>Explore the simulation</a>
+    </div>
   </div>
   <div class="hero-process paused" data-stage="observe" aria-label="Illustration of the observation prediction action loop">
     <div class="process-heading"><span>Inside the simulation loop</span><span>Process illustration</span></div>
@@ -116,7 +119,14 @@
   <div class="scope-note"><h3>The takeaway</h3><div><p><strong>A frozen driving model can be simulated through its observation features:</strong> JEPA-SIM improves planning agreement with less observation overhead.</p></div></div>
 </section>
 <section id="resources" class="section resources-section">
-  <div class="shell"><div class="section-heading"><p class="eyebrow">Resources</p><h2>Explore JEPA-SIM.</h2><p>Render-Free Closed-Loop Driving Simulation</p></div>
+  <div class="shell"><div class="section-heading">
+    <p class="eyebrow">Resources</p>
+    <h2>Explore JEPA-SIM.</h2>
+    <p>Render-Free Closed-Loop Driving Simulation<br>
+      <a class="text-link" href="https://arxiv.org/abs/2612.27831" target="_blank" rel="noopener">arXiv:2612.27831 ↗</a> ·
+      <a class="text-link" href="https://arxiv.org/pdf/2612.27831" target="_blank" rel="noopener">Paper PDF ↗</a>
+    </p>
+  </div>
     <div class="resource-grid"><a class="resource" href="../README.md"><span class="resource-kind">Research</span><h3>JEPA-SIM</h3><p>Method, results, evaluation protocols and citation.</p><span class="resource-action">Explore the code ↗</span></a><a class="resource" href="../docs/README_REPRODUCTION.md"><span class="resource-kind">Reproduction</span><h3>Run the checks</h3><p>CPU tests and benchmark setup for UniAD and Latent TransFuser.</p><span class="resource-action">Open the guide ↗</span></a><a class="resource" href="../models/README.md"><span class="resource-kind">Models</span><h3>Train a predictor</h3><p>Train your own predictors and verify their normalization statistics. Weights are excluded from this release.</p><span class="resource-action">Read the guide ↗</span></a></div>
   </div>
 </section>

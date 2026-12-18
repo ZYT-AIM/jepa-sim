@@ -1,15 +1,16 @@
 # JEPA-SIM
 
+<a href="https://arxiv.org/pdf/2612.27831" title="Read the JEPA-SIM paper (PDF)"><img src="docs/assets/badges/paper.png" alt="Paper (PDF)" width="105" height="24"></a>
 <a href="https://zyt-aim.github.io/jepa-sim/" title="Visit the JEPA-SIM project page"><img src="docs/assets/badges/project-page.png" alt="Project page" width="148" height="24"></a>
 <a href="#citation" title="BibTeX citation"><img src="docs/assets/badges/cite.png" alt="Cite (BibTeX)" width="112" height="24"></a>
 
-> **[JEPA-SIM: Render-Free Closed-Loop Driving Simulation](#abstract)**<br>
+> **[JEPA-SIM: Render-Free Closed-Loop Driving Simulation](https://arxiv.org/abs/2612.27831)**<br>
 > Linqi Yang · Shengyi Chen · Mantang Guo · Xiaozhi Chen
 
 **Can a driving simulator skip rendering camera images?** JEPA-SIM predicts the visual features
 a frozen driving model needs to plan its next move.
 
-[Project page](https://zyt-aim.github.io/jepa-sim/) · [Driving replays](https://zyt-aim.github.io/jepa-sim/#demo) · [Reproduction guide](docs/README_REPRODUCTION.md) · [UniAD](uniad/README.md) · [NAVSIM](navsim/README.md)
+[arXiv](https://arxiv.org/abs/2612.27831) · [Project page](https://zyt-aim.github.io/jepa-sim/) · [Driving replays](https://zyt-aim.github.io/jepa-sim/#demo) · [Reproduction guide](docs/README_REPRODUCTION.md) · [UniAD](uniad/README.md) · [NAVSIM](navsim/README.md)
 
 [Method](#method) · [Results](#results) · [Getting started](#getting-started) · [Models](#pretrained-models) · [Inference](#inference) · [Training](#training) · [Evaluation](#evaluation) · [Citation](#citation)
 
@@ -311,14 +312,17 @@ website/     Interactive project page and synthetic driving examples
 
 ## Citation
 
-If JEPA-SIM helps your research, please cite the manuscript.
+If JEPA-SIM helps your research, please cite [our paper](https://arxiv.org/abs/2612.27831).
 
 ```bibtex
-@unpublished{yang2026jepasim,
-  title  = {{JEPA-SIM}: Render-Free Closed-Loop Driving Simulation},
-  author = {Yang, Linqi and Chen, Shengyi and Guo, Mantang and Chen, Xiaozhi},
-  year   = {2026},
-  note   = {Author manuscript}
+@misc{yang2026jepasim,
+  title         = {{JEPA-SIM}: Render-Free Closed-Loop Driving Simulation},
+  author        = {Yang, Linqi and Chen, Shengyi and Guo, Mantang and Chen, Xiaozhi},
+  year          = {2026},
+  eprint        = {2612.27831},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CV},
+  url           = {https://arxiv.org/abs/2612.27831}
 }
 ```
 
